@@ -26,7 +26,7 @@
     },
     {
       "number": "7",
-      "title": "Noi gương \"Cha đầy lòng thương xót\""
+      "title": "Noi gương “Cha đầy lòng thương xót”"
     },
     {
       "number": "8",
@@ -42,7 +42,7 @@
     },
     {
       "number": "11",
-      "title": "\"Không thuộc về thế gian\"—Theo gương của Đấng Ki-tô"
+      "title": "“Không thuộc về thế gian”—Theo gương của Đấng Ki-tô"
     },
     {
       "number": "12",
@@ -58,7 +58,7 @@
     },
     {
       "number": "15",
-      "title": "\"Hãy làm điều lành cho mọi người\""
+      "title": "“Hãy làm điều lành cho mọi người”"
     },
     {
       "number": "16",
@@ -94,7 +94,7 @@
     },
     {
       "number": "24",
-      "title": "Bạn đã tìm được \"viên ngọc quý giá\" chưa?"
+      "title": "Bạn đã tìm được “viên ngọc quý giá” chưa?"
     },
     {
       "number": "25",
@@ -162,11 +162,11 @@
     },
     {
       "number": "41",
-      "title": "'Hãy đứng yên mà xem sự giải cứu của Đức Giê-hô-va'"
+      "title": "‘Hãy đứng yên mà xem sự giải cứu của Đức Giê-hô-va’"
     },
     {
       "number": "42",
-      "title": "Nước Đức Chúa Trời ảnh hưởng thế nào đến bạn?"
+      "title": "Tình yêu thương có thể chiến thắng sự thù ghét không?"
     },
     {
       "number": "43",
@@ -183,6 +183,10 @@
     {
       "number": "46",
       "title": "Giữ vững niềm tin chắc cho đến cuối cùng"
+    },
+    {
+      "number": "47",
+      "title": "‘Hãy tin vào tin mừng’"
     },
     {
       "number": "48",
@@ -229,10 +233,6 @@
       "title": "Ai là môn đồ thật của Đấng Ki-tô?"
     },
     {
-      "number": "59",
-      "title": "Bạn sẽ gặt những gì bạn gieo"
-    },
-    {
       "number": "60",
       "title": "Mục đích của đời sống bạn là gì?"
     },
@@ -246,7 +246,7 @@
     },
     {
       "number": "63",
-      "title": "Bạn có tinh thần rao truyền Phúc Âm không?"
+      "title": "Có thể tìm được chân lý không?"
     },
     {
       "number": "64",
@@ -266,7 +266,7 @@
     },
     {
       "number": "68",
-      "title": "\"Hãy tiếp tục . . . rộng lòng tha thứ nhau\""
+      "title": "“Hãy tiếp tục . . . rộng lòng tha thứ nhau”"
     },
     {
       "number": "69",
@@ -274,11 +274,11 @@
     },
     {
       "number": "70",
-      "title": "Hãy đặt tin cậy nơi Đức Giê-hô-va"
+      "title": "Tại sao Đức Chúa Trời xứng đáng để bạn tin cậy?"
     },
     {
       "number": "71",
-      "title": "\"Hãy tỉnh thức\"—Tại sao và bằng cách nào?"
+      "title": "“Hãy tỉnh thức”—Tại sao và bằng cách nào?"
     },
     {
       "number": "72",
@@ -286,7 +286,7 @@
     },
     {
       "number": "73",
-      "title": "Cố gắng để có được \"tấm lòng khôn ngoan\""
+      "title": "Cố gắng để có được “tấm lòng khôn ngoan”"
     },
     {
       "number": "74",
@@ -302,7 +302,7 @@
     },
     {
       "number": "77",
-      "title": "\"Tập thói quen tỏ lòng hiếu khách\""
+      "title": "“Tập thói quen tỏ lòng hiếu khách”"
     },
     {
       "number": "78",
@@ -321,12 +321,8 @@
       "title": "Ai hội đủ điều kiện để đào tạo môn đồ?"
     },
     {
-      "number": "82",
-      "title": "Đức Chúa Trời và Đấng Christ có phải một phần của Chúa Ba Ngôi?"
-    },
-    {
       "number": "83",
-      "title": "Giờ phán xét tôn giáo"
+      "title": "Tín đồ đạo Đấng Ki-tô có phải giữ Mười Điều Răn không?"
     },
     {
       "number": "84",
@@ -386,11 +382,11 @@
     },
     {
       "number": "98",
-      "title": "\"Cảnh trạng thế gian này đang thay đổi\""
+      "title": "“Cảnh trạng thế gian này đang thay đổi”"
     },
     {
       "number": "99",
-      "title": "Tại sao bạn có thể tin cậy Kinh-thánh"
+      "title": "Tại sao bạn có thể tin cậy Kinh Thánh?"
     },
     {
       "number": "100",
@@ -398,15 +394,15 @@
     },
     {
       "number": "101",
-      "title": "Đức Giê-hô-va—\"Đấng Tạo Hóa Vĩ Đại\""
+      "title": "Đức Giê-hô-va—“Đấng Tạo Hóa Vĩ Đại”"
     },
     {
       "number": "102",
-      "title": "Hãy chú ý đến \"các lời tiên tri\""
+      "title": "Hãy chú ý đến “các lời tiên tri”"
     },
     {
       "number": "103",
-      "title": "Bạn có thể tìm thấy niềm vui trong việc phụng sự Đức Chúa Trời"
+      "title": "Làm sao để tìm được niềm vui thật?"
     },
     {
       "number": "104",
@@ -426,7 +422,7 @@
     },
     {
       "number": "108",
-      "title": "Vượt qua nỗi sợ hãi về tương lai"
+      "title": "Bạn có thể hướng đến tương lai với lòng tin chắc!"
     },
     {
       "number": "109",
@@ -442,7 +438,7 @@
     },
     {
       "number": "112",
-      "title": "Làm thế nào bày tỏ tình yêu thương trong một thế gian phi pháp?"
+      "title": "Làm thế nào để thể hiện tình yêu thương trong một thế gian ích kỷ?"
     },
     {
       "number": "113",
@@ -454,7 +450,7 @@
     },
     {
       "number": "115",
-      "title": "Làm thế nào tự che chở khỏi cạm bẫy của Sa-tan?"
+      "title": "Làm thế nào để bảo vệ mình khỏi mưu kế của Sa-tan?"
     },
     {
       "number": "116",
@@ -470,7 +466,7 @@
     },
     {
       "number": "119",
-      "title": "Tín đồ Đấng Christ tách khỏi thế gian—Sao lại lợi ích"
+      "title": "Tín đồ Đấng Christ tách khỏi thế gian**—**Sao lại lợi ích"
     },
     {
       "number": "120",
@@ -481,16 +477,8 @@
       "title": "Một đoàn thể anh em quốc tế sẽ được cứu khỏi đại nạn"
     },
     {
-      "number": "122",
-      "title": "Hòa bình toàn cầu—Đến từ đâu?"
-    },
-    {
-      "number": "123",
-      "title": "Tại sao các tín đồ Đấng Christ phải khác biệt"
-    },
-    {
       "number": "124",
-      "title": "Nền tảng để tin chắc rằng Đức Chúa Trời là tác giả của Kinh-thánh"
+      "title": "Nền tảng để tin chắc rằng Đức Chúa Trời là tác giả của Kinh*-*thánh"
     },
     {
       "number": "125",
@@ -518,7 +506,7 @@
     },
     {
       "number": "131",
-      "title": "Ma-quỉ có thật không?"
+      "title": "Hãy đứng vững trước Ác Quỷ!"
     },
     {
       "number": "132",
@@ -530,7 +518,7 @@
     },
     {
       "number": "134",
-      "title": "Tín đồ Đấng Christ có phải giữ ngày Sa-bát không?"
+      "title": "Tín đồ đạo Đấng Ki-tô có phải giữ ngày Sa-bát không?"
     },
     {
       "number": "135",
@@ -582,7 +570,7 @@
     },
     {
       "number": "147",
-      "title": "Tin cậy nơi quyền lực giải cứu của Đức Giê-hô-va"
+      "title": "Hãy tin cậy nơi quyền năng giải cứu của Đức Giê-hô-va"
     },
     {
       "number": "148",
@@ -598,7 +586,7 @@
     },
     {
       "number": "151",
-      "title": "Đức Giê-hô-va là \"nơi ẩn-náu cao\" cho dân Ngài"
+      "title": "Đức Giê-hô-va là “nơi ẩn-náu cao” cho dân Ngài"
     },
     {
       "number": "152",
@@ -606,7 +594,7 @@
     },
     {
       "number": "153",
-      "title": "Hãy ghi nhớ 'ngày đáng sợ'!"
+      "title": "Hãy ghi nhớ ‘ngày đáng sợ’!"
     },
     {
       "number": "154",
@@ -658,7 +646,7 @@
     },
     {
       "number": "166",
-      "title": "Đối diện tương lai với đức tin và lòng can đảm"
+      "title": "Đức tin thật là gì và được thể hiện thế nào?"
     },
     {
       "number": "167",
@@ -690,7 +678,7 @@
     },
     {
       "number": "174",
-      "title": "Thế giới mới của Đức Chúa Trời—Ai sẽ hội đủ tiêu chuẩn để được sống nơi đó?"
+      "title": "Thế giới mới của Đức Chúa Trời—⁠Ai sẽ hội đủ tiêu chuẩn để được sống nơi đó?"
     },
     {
       "number": "175",
@@ -718,7 +706,7 @@
     },
     {
       "number": "181",
-      "title": "Thời điểm kết thúc gần hơn chúng ta nghĩ không?"
+      "title": "Thời điểm kết thúc gần hơn chúng ta nghi̇̃ không?"
     },
     {
       "number": "182",
@@ -762,7 +750,7 @@
     },
     {
       "number": "192",
-      "title": "Bạn có đang ở trên con đường dẫn đến sự sống vĩnh cửu?"
+      "title": "Bạn có đang ở trên con đường dẫn đến sự sống vi̇̃nh cửu?"
     },
     {
       "number": "193",
@@ -771,26 +759,6 @@
     {
       "number": "194",
       "title": "Sự khôn ngoan của Đức Chúa Trời giúp ích thế nào cho chúng ta?"
-    },
-    {
-      "number": "2023",
-      "title": "Bạn có thể hướng đến tương lai với lòng tin chắc!"
-    },
-    {
-      "number": "2024",
-      "title": "Sự Sống Lại Chiến Thắng Sự Chết!"
-    },
-    {
-      "number": "2025",
-      "title": "Có thể tìm được chân lý không?"
-    },
-    {
-      "number": "2026",
-      "title": "Ai sẽ khôi phục trái đất?"
-    },
-    {
-      "number": "202509",
-      "title": "Chiến tranh có bao giờ chấm dứt?"
     }
   ]
-} 
+}

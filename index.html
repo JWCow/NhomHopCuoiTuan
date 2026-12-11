@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="vi" data-theme="dark">
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -31,95 +31,131 @@
         <meta name="twitter:creator" content="@JWCow">
 
         <!-- Favicon -->
-        <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAACXBIWXMAAAsTAAALEwEAmpwYAAABZklEQVR4nO2WTU7DQAyFPxALlkgsuQ5HgBMgTsB1YNdFz8CCA3AFVAgJiR07UPcMbNiAEBJC/EQd1VGVSTp/naEgYSlW6sl7z2OPxzDwz1kJ3AG/UgZRvb+xKKfAK/Cj+gQ2+xR/AH5bRD5UH/sQvwS+O0QWugdWY4uvA99L4t/AA3CuWgEPwEeL0Hss8XPga4n4G3DTUbsJvLeIXcYQv2wRX6h3HfVbwIxoZ6GdHwEfLeIzYK+H1h7w3NJBcAcugI8WgVdgO4DmdsD7zIFzYNpS/AXYCay/AzwZHUyBs1B9PwKTlrbPgLVIXqvAo9HFBBi7Fh8BYwOcRDZZ6tKxwcEEGLkUHwHPBjCNZGKpK8PBGBi6Eh8Cj8bLSYSNZ6lrw8UIOHAhPjCAH0DfkUmXrg03+8C7AXz1uVQMcKJ6N8DvPu/zAJgbwEff22sAE9VbKGcxjFeBW+DHVwf/gRXjD5NrqoP/j1OGAAAAAElFTkSuQmCC">
+        <link rel="icon" type="image/jpeg" href="assets/icon.jpg">
+        <link rel="apple-touch-icon" href="assets/icon.jpg">
 
         <link rel="stylesheet" href="styles.css">
     </head>
     <body>
-        <button class="language-toggle" id="langBtn"></button>
-        <div class="container">
-            <h1 class="title" id="appTitle"></h1>
-
-            <div class="form-group">
-                <label id="dateLabel"></label>
-                <input type="date" id="date" required onblur="this.blur()" onfocus="this.showPicker()">
-            </div>
-
-            <div class="form-group">
-                <label id="openingSongLabel"></label>
-                <div class="congregation-input">
-                    <select id="songSelect">
-                    </select>
-                    <input type="text" id="songCustom" style="display: none">
+        <div class="page-wrapper">
+            <header class="app-header">
+                <div class="header-brand">
+                    <img src="assets/icon.jpg" alt="App Icon" class="brand-icon">
+                    <h1 class="title" id="appTitle"></h1>
                 </div>
-                <input type="hidden" id="songNumber">
-            </div>
-
-            <div class="form-group">
-                <label id="outlineNumLabel"></label>
-                <div class="congregation-input">
-                    <select id="outlineSelect">
-                    </select>
-                    <input type="text" id="outlineCustom" style="display: none">
+                <div class="header-controls">
+                    <button type="button" class="icon-btn" id="themeBtn" aria-label="Toggle theme"></button>
+                    <button type="button" class="pill-btn" id="langBtn"></button>
                 </div>
-                <input type="hidden" id="outlineNumber">
-            </div>
+            </header>
 
-            <div class="form-group">
-                <label id="talkTitleLabel"></label>
-                <input type="text" id="talkTitle" required>
-            </div>
+            <main class="main-grid">
+                <section class="card form-panel">
+                    <div class="section-heading" id="thisWeekHeading"></div>
 
-            <div class="form-group">
-                <label id="speakerLabel"></label>
-                <input type="text" id="speaker" required>
-            </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="date" id="dateLabel"></label>
+                            <input type="date" id="date" required>
+                        </div>
 
-            <div class="form-group">
-                <label id="congregationLabel"></label>
-                <div class="congregation-input">
-                    <select id="congregationSelect">
-                    </select>
-                    <input type="text" id="congregation" style="display: none" required>
-                </div>
-            </div>
+                        <div class="form-group">
+                            <label for="songSearch" id="openingSongLabel"></label>
+                            <div class="combobox" data-combobox="song">
+                                <input type="text" id="songSearch" autocomplete="off" role="combobox" aria-expanded="false" aria-autocomplete="list">
+                                <div class="combobox-dropdown" id="songDropdown" role="listbox"></div>
+                            </div>
+                            <input type="hidden" id="songNumber">
+                        </div>
+                    </div>
 
-            <div class="form-group">
-                <label id="prayerLabel"></label>
-                <select id="prayerConfirm">
-                    <option value="Có">Có</option>
-                    <option value="Không">Không</option>
-                </select>
-            </div>
+                    <div class="form-group">
+                        <label for="outlineSearch" id="outlineNumLabel"></label>
+                        <div class="combobox" data-combobox="outline">
+                            <input type="text" id="outlineSearch" autocomplete="off" role="combobox" aria-expanded="false" aria-autocomplete="list">
+                            <div class="combobox-dropdown" id="outlineDropdown" role="listbox"></div>
+                        </div>
+                        <input type="hidden" id="outlineNumber">
+                    </div>
 
-            <div class="form-group">
-                <label id="imagesLabel"></label>
-                <select id="imagesConfirm">
-                    <option value="Không">Không</option>
-                    <option value="Có">Có</option>
-                </select>
-            </div>
+                    <div class="form-group">
+                        <label for="talkTitle" id="talkTitleLabel"></label>
+                        <input type="text" id="talkTitle" required>
+                    </div>
 
-            <div class="form-group">
-                <label id="nextOutlineNumLabel"></label>
-                <div class="congregation-input">
-                    <select id="nextOutlineSelect">
-                    </select>
-                    <input type="text" id="nextOutlineCustom" style="display: none">
-                </div>
-                <input type="hidden" id="nextOutlineNumber">
-            </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="speaker" id="speakerLabel"></label>
+                            <input type="text" id="speaker" required>
+                        </div>
 
-            <div class="form-group">
-                <label id="nextTalkTitleLabel"></label>
-                <input type="text" id="nextTalkTitle">
-            </div>
+                        <div class="form-group">
+                            <label for="congregationSearch" id="congregationLabel"></label>
+                            <div class="combobox" data-combobox="congregation">
+                                <input type="text" id="congregationSearch" autocomplete="off" role="combobox" aria-expanded="false" aria-autocomplete="list">
+                                <div class="combobox-dropdown" id="congregationDropdown" role="listbox"></div>
+                            </div>
+                        </div>
+                    </div>
 
-            <button id="generateBtn"></button>
-            <button id="copyBtn"></button>
+                    <div class="section-divider"></div>
+                    <div class="section-heading" id="notesHeading"></div>
 
-            <div class="preview" id="preview"></div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="prayerConfirm" id="prayerLabel"></label>
+                            <select id="prayerConfirm">
+                                <option value="Có">Có</option>
+                                <option value="Không">Không</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="imagesConfirm" id="imagesLabel"></label>
+                            <select id="imagesConfirm">
+                                <option value="Không">Không</option>
+                                <option value="Có">Có</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="section-divider"></div>
+                    <div class="section-heading" id="nextWeekHeading"></div>
+
+                    <div class="form-group">
+                        <label for="nextOutlineSearch" id="nextOutlineNumLabel"></label>
+                        <div class="combobox" data-combobox="nextOutline">
+                            <input type="text" id="nextOutlineSearch" autocomplete="off" role="combobox" aria-expanded="false" aria-autocomplete="list">
+                            <div class="combobox-dropdown" id="nextOutlineDropdown" role="listbox"></div>
+                        </div>
+                        <input type="hidden" id="nextOutlineNumber">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="nextTalkTitle" id="nextTalkTitleLabel"></label>
+                        <input type="text" id="nextTalkTitle">
+                    </div>
+                </section>
+
+                <aside class="preview-column">
+                    <div class="card preview-panel">
+                        <div class="preview-header">
+                            <span class="preview-title" id="previewTitle"></span>
+                            <span class="live-badge" id="liveBadge"></span>
+                        </div>
+
+                        <div class="preview" id="preview"></div>
+
+                        <div class="preview-actions">
+                            <button type="button" class="btn-primary" id="copyBtn"></button>
+                            <button type="button" class="btn-secondary" id="resetBtn"></button>
+                        </div>
+                    </div>
+                </aside>
+            </main>
         </div>
+
+        <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
         <script src="script.js"></script>
     </body>
