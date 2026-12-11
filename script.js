@@ -20,21 +20,18 @@ const App = (() => {
             dateLabel: "📅 Ngày",
             openingSongLabel: "🎵 Bài hát mở đầu",
             songPlaceholder: "Tìm số hoặc tên bài hát...",
-            outlineNumLabel: "📖 Số dàn bài",
-            outlinePlaceholder: "Tìm số hoặc tựa đề dàn bài...",
-            talkTitleLabel: "📖 Tựa đề bài DVCC",
-            talkTitlePlaceholder: "Tự điền khi chọn dàn bài hoặc nhập tùy chỉnh",
             speakerLabel: "🎤 Diễn giả",
             speakerPlaceholder: "VD: Anh Nhân",
             congregationLabel: "🏛️ Hội thánh",
             congregationPlaceholder: "Tìm hoặc nhập tên hội thánh...",
+            outlineNumLabel: "📖 Bài DVCC",
+            outlinePlaceholder: "Tìm số dàn bài, tựa đề, hoặc nhập tùy chỉnh...",
             prayerLabel: "🙏 Cầu nguyện kết thúc",
             yesOption: "Có",
             noOption: "Không",
             imagesLabel: "🖼️ Có hình ảnh không",
-            nextOutlineNumLabel: "⏭️ Số dàn bài tuần tới",
-            nextTalkTitleLabel: "📖 Tựa đề DVCC tuần tới",
-            nextTalkTitlePlaceholder: "Tùy chọn — bỏ trống nếu chưa có",
+            nextOutlineNumLabel: "📖 Bài DVCC tuần tới",
+            nextOutlinePlaceholder: "Tùy chọn — tìm dàn bài hoặc bỏ trống...",
             copyBtn: "📋 Sao chép tin nhắn",
             copiedBtn: "✅ Đã sao chép!",
             resetBtn: "↺ Xóa",
@@ -70,21 +67,18 @@ const App = (() => {
             dateLabel: "📅 Date",
             openingSongLabel: "🎵 Opening Song",
             songPlaceholder: "Search song number or title...",
-            outlineNumLabel: "📖 Outline Number",
-            outlinePlaceholder: "Search outline number or title...",
-            talkTitleLabel: "📖 Public Talk Title",
-            talkTitlePlaceholder: "Auto-filled from outline or type custom",
             speakerLabel: "🎤 Speaker",
             speakerPlaceholder: "e.g. Brother Nhan",
             congregationLabel: "🏛️ Congregation",
             congregationPlaceholder: "Search or type congregation...",
+            outlineNumLabel: "📖 Public Talk",
+            outlinePlaceholder: "Search outline number, title, or type custom...",
             prayerLabel: "🙏 Closing Prayer",
             yesOption: "Yes",
             noOption: "No",
             imagesLabel: "🖼️ Images",
-            nextOutlineNumLabel: "⏭️ Next Week's Outline",
-            nextTalkTitleLabel: "📖 Next Week's Talk Title",
-            nextTalkTitlePlaceholder: "Optional — leave blank to omit",
+            nextOutlineNumLabel: "📖 Next Week's Public Talk",
+            nextOutlinePlaceholder: "Optional — search outline or leave blank...",
             copyBtn: "📋 Copy Message",
             copiedBtn: "✅ Copied!",
             resetBtn: "↺ Clear",
@@ -126,17 +120,15 @@ const App = (() => {
         songSearch: document.getElementById("songSearch"),
         songDropdown: document.getElementById("songDropdown"),
         songNumber: document.getElementById("songNumber"),
-        outlineNumLabel: document.getElementById("outlineNumLabel"),
-        outlineSearch: document.getElementById("outlineSearch"),
-        outlineDropdown: document.getElementById("outlineDropdown"),
-        outlineNumber: document.getElementById("outlineNumber"),
-        talkTitleLabel: document.getElementById("talkTitleLabel"),
-        talkTitle: document.getElementById("talkTitle"),
         speakerLabel: document.getElementById("speakerLabel"),
         speaker: document.getElementById("speaker"),
         congregationLabel: document.getElementById("congregationLabel"),
         congregationSearch: document.getElementById("congregationSearch"),
         congregationDropdown: document.getElementById("congregationDropdown"),
+        outlineNumLabel: document.getElementById("outlineNumLabel"),
+        outlineSearch: document.getElementById("outlineSearch"),
+        outlineDropdown: document.getElementById("outlineDropdown"),
+        outlineNumber: document.getElementById("outlineNumber"),
         prayerLabel: document.getElementById("prayerLabel"),
         prayerConfirm: document.getElementById("prayerConfirm"),
         imagesLabel: document.getElementById("imagesLabel"),
@@ -145,8 +137,6 @@ const App = (() => {
         nextOutlineSearch: document.getElementById("nextOutlineSearch"),
         nextOutlineDropdown: document.getElementById("nextOutlineDropdown"),
         nextOutlineNumber: document.getElementById("nextOutlineNumber"),
-        nextTalkTitleLabel: document.getElementById("nextTalkTitleLabel"),
-        nextTalkTitle: document.getElementById("nextTalkTitle"),
         copyBtn: document.getElementById("copyBtn"),
         resetBtn: document.getElementById("resetBtn"),
         preview: document.getElementById("preview"),
@@ -202,6 +192,23 @@ const App = (() => {
         return `${day}/${month}/${year}`;
     }
 
+    function formatOutlineLine(outlineNumberInput, outlineSearchInput) {
+        const currentOutlines = currentLanguage === "vi" ? outlines : outlines_en;
+        const num = outlineNumberInput.value.trim();
+        const matched = num ? currentOutlines.find((o) => o.number === num) : null;
+        if (matched) {
+            return `${matched.number} - "${matched.title}"`;
+        }
+        const raw = outlineSearchInput.value.trim();
+        if (!raw) return "";
+        const customMatch = raw.match(/^(\d+)\s*[-–]\s*(.+)$/);
+        if (customMatch) {
+            const title = customMatch[2].replace(/^["“]|["”]$/g, "");
+            return `${customMatch[1]} - "${title}"`;
+        }
+        return raw;
+    }
+
     function updateLanguageUI() {
         const t = translations[currentLanguage];
 
@@ -214,24 +221,20 @@ const App = (() => {
         DOM.liveBadge.textContent = t.liveBadge;
         DOM.dateLabel.textContent = t.dateLabel;
         DOM.openingSongLabel.textContent = t.openingSongLabel;
-        DOM.outlineNumLabel.textContent = t.outlineNumLabel;
-        DOM.talkTitleLabel.textContent = t.talkTitleLabel;
         DOM.speakerLabel.textContent = t.speakerLabel;
         DOM.congregationLabel.textContent = t.congregationLabel;
+        DOM.outlineNumLabel.textContent = t.outlineNumLabel;
         DOM.prayerLabel.textContent = t.prayerLabel;
         DOM.imagesLabel.textContent = t.imagesLabel;
         DOM.nextOutlineNumLabel.textContent = t.nextOutlineNumLabel;
-        DOM.nextTalkTitleLabel.textContent = t.nextTalkTitleLabel;
         DOM.copyBtn.textContent = t.copyBtn;
         DOM.resetBtn.textContent = t.resetBtn;
 
         DOM.songSearch.placeholder = t.songPlaceholder;
-        DOM.outlineSearch.placeholder = t.outlinePlaceholder;
-        DOM.talkTitle.placeholder = t.talkTitlePlaceholder;
         DOM.speaker.placeholder = t.speakerPlaceholder;
         DOM.congregationSearch.placeholder = t.congregationPlaceholder;
-        DOM.nextOutlineSearch.placeholder = t.outlinePlaceholder;
-        DOM.nextTalkTitle.placeholder = t.nextTalkTitlePlaceholder;
+        DOM.outlineSearch.placeholder = t.outlinePlaceholder;
+        DOM.nextOutlineSearch.placeholder = t.nextOutlinePlaceholder;
 
         Array.from(DOM.prayerConfirm.options).forEach((opt) => {
             opt.textContent = opt.value === "Có" ? t.yesOption : t.noOption;
@@ -253,14 +256,12 @@ const App = (() => {
             const matched = currentOutlines.find((o) => o.number === DOM.outlineNumber.value);
             if (matched) {
                 DOM.outlineSearch.value = `${matched.number} - ${matched.title}`;
-                DOM.talkTitle.value = matched.title;
             }
         }
         if (DOM.nextOutlineNumber.value) {
             const matchedNext = currentOutlines.find((o) => o.number === DOM.nextOutlineNumber.value);
             if (matchedNext) {
                 DOM.nextOutlineSearch.value = `${matchedNext.number} - ${matchedNext.title}`;
-                DOM.nextTalkTitle.value = matchedNext.title;
             }
         }
 
@@ -299,16 +300,7 @@ const App = (() => {
             speakerLineValue = congregation;
         }
 
-        const outlineNum = DOM.outlineNumber.value.trim();
-        const talkTitle = DOM.talkTitle.value.trim();
-        let talkLineValue = "";
-        if (outlineNum && talkTitle) {
-            talkLineValue = `${outlineNum} - "${talkTitle}"`;
-        } else if (talkTitle) {
-            talkLineValue = `"${talkTitle}"`;
-        } else if (outlineNum) {
-            talkLineValue = outlineNum;
-        }
+        const talkLineValue = formatOutlineLine(DOM.outlineNumber, DOM.outlineSearch);
 
         const prayerConfirm = DOM.prayerConfirm.value;
         const prayerEmoji = prayerConfirm === "Có" ? "✅" : "❌";
@@ -316,16 +308,7 @@ const App = (() => {
 
         const imagesLine = DOM.imagesConfirm.value === "Có" ? t.imagesYes : t.imagesNo;
 
-        const nextOutlineNum = DOM.nextOutlineNumber.value.trim();
-        const nextTalkTitle = DOM.nextTalkTitle.value.trim();
-        let nextTalkLineValue = "";
-        if (nextOutlineNum && nextTalkTitle) {
-            nextTalkLineValue = `${nextOutlineNum} - "${nextTalkTitle}"`;
-        } else if (nextTalkTitle) {
-            nextTalkLineValue = `"${nextTalkTitle}"`;
-        } else if (nextOutlineNum) {
-            nextTalkLineValue = nextOutlineNum;
-        }
+        const nextTalkLineValue = formatOutlineLine(DOM.nextOutlineNumber, DOM.nextOutlineSearch);
 
         const lines = [
             t.greeting,
@@ -373,16 +356,14 @@ const App = (() => {
         DOM.date.value = getUpcomingSaturday();
         DOM.songSearch.value = "";
         DOM.songNumber.value = "";
-        DOM.outlineSearch.value = "";
-        DOM.outlineNumber.value = "";
-        DOM.talkTitle.value = "";
         DOM.speaker.value = "";
         DOM.congregationSearch.value = "";
+        DOM.outlineSearch.value = "";
+        DOM.outlineNumber.value = "";
         DOM.prayerConfirm.value = "Có";
         DOM.imagesConfirm.value = "Không";
         DOM.nextOutlineSearch.value = "";
         DOM.nextOutlineNumber.value = "";
-        DOM.nextTalkTitle.value = "";
 
         generateMessage();
         showToast(translations[currentLanguage].resetSuccess);
@@ -512,7 +493,7 @@ const App = (() => {
         DOM.resetBtn.addEventListener("click", resetForm);
 
         // Live preview on standard inputs
-        [DOM.date, DOM.talkTitle, DOM.speaker, DOM.nextTalkTitle].forEach((el) => {
+        [DOM.date, DOM.speaker].forEach((el) => {
             el.addEventListener("input", generateMessage);
         });
         [DOM.date, DOM.prayerConfirm, DOM.imagesConfirm].forEach((el) => {
@@ -560,11 +541,12 @@ const App = (() => {
             onSelect: (item) => {
                 DOM.outlineNumber.value = item.value;
                 DOM.outlineSearch.value = item.display;
-                DOM.talkTitle.value = item.title;
             },
             onRawInput: (val) => {
-                const match = val.trim().match(/^(\d+)/);
-                DOM.outlineNumber.value = match ? match[1] : "";
+                const trimmed = val.trim();
+                const list = currentLanguage === "vi" ? outlines : outlines_en;
+                const exact = list.find((o) => o.number === trimmed);
+                DOM.outlineNumber.value = exact ? exact.number : "";
             },
         });
 
@@ -584,11 +566,12 @@ const App = (() => {
             onSelect: (item) => {
                 DOM.nextOutlineNumber.value = item.value;
                 DOM.nextOutlineSearch.value = item.display;
-                DOM.nextTalkTitle.value = item.title;
             },
             onRawInput: (val) => {
-                const match = val.trim().match(/^(\d+)/);
-                DOM.nextOutlineNumber.value = match ? match[1] : "";
+                const trimmed = val.trim();
+                const list = currentLanguage === "vi" ? outlines : outlines_en;
+                const exact = list.find((o) => o.number === trimmed);
+                DOM.nextOutlineNumber.value = exact ? exact.number : "";
             },
         });
 
